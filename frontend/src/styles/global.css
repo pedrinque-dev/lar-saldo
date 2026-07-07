@@ -1,0 +1,262 @@
+:root {
+  --azul-marinho: #1e3a5f;
+  --azul-marinho-hover: #16304f;
+  --off-white: #f8f7f4;
+  --grafite: #3a3a3a;
+  --verde-esmeralda: #2e8b57;
+  --vermelho-suave: #d9534f;
+  --amarelo-ambar: #f4b400;
+  --branco: #ffffff;
+  --borda: #e2e0da;
+  --sombra: 0 2px 10px rgba(30, 58, 95, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--off-white);
+  color: var(--grafite);
+  font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.conteudo {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.pagina__titulo {
+  color: var(--azul-marinho);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+/* Botões */
+.botao {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.botao:active {
+  transform: scale(0.98);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.botao--primario {
+  background-color: var(--azul-marinho);
+  color: var(--branco);
+}
+
+.botao--primario:hover:not(:disabled) {
+  background-color: var(--azul-marinho-hover);
+}
+
+.botao--perigo {
+  background-color: transparent;
+  color: var(--vermelho-suave);
+  border: 1px solid var(--vermelho-suave);
+  padding: 8px 16px;
+}
+
+.botao--perigo:hover:not(:disabled) {
+  background-color: var(--vermelho-suave);
+  color: var(--branco);
+}
+
+/* Formulários */
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: var(--sombra);
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 220px;
+}
+
+.formulario__campo--curto {
+  flex: 1 1 160px;
+}
+
+.formulario__campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--grafite);
+}
+
+.formulario__campo input,
+.formulario__campo select {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--grafite);
+  background-color: var(--off-white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario__campo input:focus,
+.formulario__campo select:focus {
+  outline: none;
+  border-color: var(--azul-marinho);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+  background-color: var(--branco);
+}
+
+/* Tabelas */
+.tabela-wrapper {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: var(--sombra);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+  table-layout: fixed;
+}
+
+.tabela thead {
+  background-color: var(--off-white);
+}
+
+.tabela th {
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--azul-marinho);
+  border-bottom: 2px solid var(--borda);
+}
+
+.tabela th:first-child {
+  text-align: left;
+  width: auto;
+}
+
+.tabela th:not(:first-child) {
+  width: 25%;
+}
+
+.tabela td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--borda);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.tabela tbody td:first-child {
+  text-align: left;
+}
+
+.tabela tfoot td {
+  text-align: center;
+}
+
+.tabela tfoot td:first-child {
+  text-align: left;
+}
+
+.tabela tbody tr:nth-child(even) {
+  background-color: rgba(30, 58, 95, 0.02);
+}
+
+.tabela tfoot td {
+  font-weight: 700;
+  background-color: var(--off-white);
+  border-top: 2px solid var(--borda);
+  border-bottom: none;
+}
+
+.tabela__valor {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela__valor--receita {
+  color: var(--verde-esmeralda);
+  font-weight: 600;
+}
+
+.tabela__valor--despesa {
+  color: var(--vermelho-suave);
+  font-weight: 600;
+}
+
+.tabela__acoes {
+  text-align: right;
+}
+
+.tabela__vazio {
+  text-align: center;
+  color: #8a8a8a;
+  padding: 32px 20px;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.etiqueta--receita {
+  background-color: rgba(46, 139, 87, 0.12);
+  color: var(--verde-esmeralda);
+}
+
+.etiqueta--despesa {
+  background-color: rgba(217, 83, 79, 0.12);
+  color: var(--vermelho-suave);
+}
+
+/* Responsividade geral */
+@media (max-width: 640px) {
+  .conteudo {
+    padding: 20px 16px 48px;
+  }
+
+  .formulario {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .formulario .botao {
+    width: 100%;
+  }
+}

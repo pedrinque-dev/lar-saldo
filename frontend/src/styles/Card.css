@@ -1,0 +1,57 @@
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.card {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: var(--sombra);
+  border-top: 3px solid transparent;
+}
+
+.card--positivo {
+  border-top-color: var(--verde-esmeralda);
+}
+
+.card--negativo {
+  border-top-color: var(--vermelho-suave);
+}
+
+.card--neutro {
+  border-top-color: var(--azul-marinho);
+}
+
+.card__titulo {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: #767676;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.card__valor {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--grafite);
+}
+
+.card--positivo .card__valor {
+  color: var(--verde-esmeralda);
+}
+
+.card--negativo .card__valor {
+  color: var(--vermelho-suave);
+}
+
+@media (max-width: 720px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
